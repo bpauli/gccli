@@ -235,8 +235,6 @@ const goalStartClockSkip = "the request body holds the start date, today or the 
 
 const napClockSkip = "the nap is for today and must end by now, which the binary takes from its clock"
 
-const menstrualLogClockSkip = "the request body holds the time of the write, which the binary takes from its clock"
-
 const foodLogClockSkip = "the request body holds the time of the write, and the message finds the new entry by it, which the binary takes from its clock"
 
 var skipped = map[string]string{
@@ -244,7 +242,6 @@ var skipped = map[string]string{
 	"nutrition add":                   foodLogClockSkip,
 	"nutrition quick-add":             foodLogClockSkip,
 	"health sleep naps add":           napClockSkip,
-	"wellness menstrual-log set":      menstrualLogClockSkip,
 	"body glucose":                    clockSkip,
 	"body latest":                     clockSkip,
 	"body weekly":                     clockSkip,
@@ -284,15 +281,29 @@ var skipped = map[string]string{
 	"workouts schedule export":        clockSkip,
 }
 
-// clockBodies names the leaves that send a time from the clock in a request
-// body. The suite compares their output, but not their requests. A case
-// that sends no request, such as a usage error, compares them too.
+// clockBodies names the golden cases that send a time from the clock in a
+// request body. The suite compares their output, but not their requests. A
+// case that gives the time in its args, or stops before the write, such as
+// a usage error, is not in the list.
 var clockBodies = map[string]bool{
-	"activities privacy set":         true,
-	"body add-blood-pressure":        true,
-	"body add-composition":           true,
-	"body add-weight":                true,
-	"health critical-swim-speed set": true,
+	"activities privacy set":                  true,
+	"activities privacy set@confirm":          true,
+	"activities privacy set@error":            true,
+	"activities privacy set@type":             true,
+	"body add-blood-pressure":                 true,
+	"body add-blood-pressure@error":           true,
+	"body add-composition":                    true,
+	"body add-composition@error":              true,
+	"body add-weight":                         true,
+	"body add-weight@error":                   true,
+	"health critical-swim-speed set":          true,
+	"health critical-swim-speed set@error":    true,
+	"health critical-swim-speed set@yards":    true,
+	"wellness menstrual-log set":              true,
+	"wellness menstrual-log set@clear":        true,
+	"wellness menstrual-log set@empty-day":    true,
+	"wellness menstrual-log set@no-discharge": true,
+	"wellness menstrual-log set@post-error":   true,
 }
 
 var dateInURI = regexp.MustCompile(`\d{4}-\d{2}-\d{2}`)
@@ -348,7 +359,9 @@ func goldenFiles(t *testing.T) []goldenFile {
 
 func TestGoldenSkips(t *testing.T) {
 	fromClock := map[string]bool{}
+	cases := map[string]bool{}
 	for _, f := range goldenFiles(t) {
+		cases[f.name] = true
 		d, clock := f.clockDate()
 		fromClock[f.leaf] = fromClock[f.leaf] || clock
 		if clock && skipped[f.leaf] != clockSkip {
@@ -356,7 +369,7 @@ func TestGoldenSkips(t *testing.T) {
 		}
 	}
 	for name := range clockBodies {
-		if _, ok := fromClock[name]; !ok {
+		if !cases[name] {
 			t.Errorf("clockBodies names %q, which has no golden file in %s", name, goldenDir)
 		}
 	}
@@ -412,9 +425,9 @@ func TestGolden(t *testing.T) {
 						t.Fatalf("%s has no %q section", file, m.name+" "+part)
 					}
 					switch {
-					case part == "requests" && clockBodies[f.leaf] && want != "":
+					case part == "requests" && clockBodies[name]:
 						if got[part] == want {
-							t.Errorf("%q in %s mode: the requests match %s, so no body takes a time from the clock: remove %q from clockBodies", name, m.name, file, f.leaf)
+							t.Errorf("%q in %s mode: the requests match %s, so no body takes a time from the clock: remove %q from clockBodies", name, m.name, file, name)
 						}
 					case got[part] != want:
 						t.Errorf("%q in %s mode: %s differs from %s (- want, + got):\n%s", name, m.name, part, file, lineDiff(want, got[part]))
