@@ -525,6 +525,7 @@ gccli body weekly [date]               # 52 weeks that end on the date (default 
 # Add data
 gccli body add-weight 75.5 --unit kg
 gccli body add-weight 166.4 --unit lbs
+gccli body add-weight 75.2 --timestamp 2024-01-15T07:30         # a past weigh-in, in local time
 gccli body add-composition 75.5 --body-fat 15.2 --muscle-mass 35.0
 
 # Blood pressure
@@ -532,6 +533,7 @@ gccli body blood-pressure --start 2024-01-01 --end 2024-01-31
 gccli body export-blood-pressure --output bp.pdf                          # Garmin report PDF for today
 gccli body export-blood-pressure --period four-weeks --end 2024-01-31     # the 28 days that end on 2024-01-31
 gccli body add-blood-pressure --systolic 120 --diastolic 80 --pulse 65
+gccli body add-blood-pressure --systolic 118 --diastolic 78 --pulse 62 --timestamp "2024-01-15 21:00"
 
 # Glucose
 gccli body glucose [date]
@@ -1390,6 +1392,7 @@ Completions cover all commands, subcommands, flags, and enum flag values (e.g. `
 - `gccli body add-weight <value> [flags]`: Add a weigh-in entry.
   - `<value>`: Weight value.
   - `--unit="kg"`: Unit: kg or lbs.
+  - `--timestamp=DATE-TIME`: Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now.
 - `gccli body add-composition <weight> [flags]`: Add body composition data (weight, body fat, muscle mass, etc.) via FIT upload.
   - `<weight>`: Weight in kg.
   - `--body-fat=BODY-FAT`: Body fat percentage.
@@ -1403,6 +1406,7 @@ Completions cover all commands, subcommands, flags, and enum flag values (e.g. `
   - `--metabolic-age=METABOLIC-AGE`: Metabolic age.
   - `--visceral-fat-rating=VISCERAL-FAT-RATING`: Visceral fat rating.
   - `--bmi=BMI`: Body mass index.
+  - `--timestamp=DATE-TIME`: Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now.
 - `gccli body delete-weight --date=DATE <pk> [flags]`: Delete a weigh-in entry.
   - `<pk>`: Weigh-in version (primary key).
   - `--date=DATE`: Date of the weigh-in (YYYY-MM-DD, today, yesterday, 3d, +30d).
@@ -1419,6 +1423,7 @@ Completions cover all commands, subcommands, flags, and enum flag values (e.g. `
   - `--diastolic=INT`: Diastolic pressure (mmHg).
   - `--pulse=INT`: Pulse rate (bpm).
   - `--notes=STRING`: Optional notes.
+  - `--timestamp=DATE-TIME`: Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now.
 - `gccli body delete-blood-pressure --date=DATE <version> [flags]`: Delete a blood pressure entry.
   - `<version>`: Blood pressure entry version.
   - `--date=DATE`: Date of the measurement (YYYY-MM-DD, today, yesterday, 3d, +30d).
