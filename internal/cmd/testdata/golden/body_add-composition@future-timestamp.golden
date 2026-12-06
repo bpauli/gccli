@@ -1,0 +1,203 @@
+Error case: --timestamp is after the clock, so the exit code is 2 (usage) and no upload goes out. Garmin would accept the file but store nothing.
+-- args --
+body
+add-composition
+80
+--timestamp
+2099-01-01T06:00
+-- table stdout --
+-- table stderr --
+Usage: gccli body add-composition <weight> [flags]
+
+Add body composition data (weight, body fat, muscle mass, etc.) via FIT upload.
+
+Arguments:
+  <weight>    Weight in kg.
+
+Flags:
+  -h, --help                       Show context-sensitive help.
+  -j, --json                       Output as JSON ($GCCLI_JSON).
+      --plain                      Output as plain text (TSV) ($GCCLI_PLAIN).
+      --header                     Print the column names as the first line of
+                                   --plain output ($GCCLI_HEADER).
+      --color="auto"               Color mode: auto, always, never
+                                   ($GCCLI_COLOR).
+      --account=STRING             Garmin account email ($GCCLI_ACCOUNT).
+      --units="auto"               Unit system for distances, speeds, paces,
+                                   elevations and weights in table and plain
+                                   output: auto (Garmin profile), metric,
+                                   statute_us, statute_uk ($GCCLI_UNITS).
+      --version                    Print version information.
+
+      --body-fat=BODY-FAT          Body fat percentage.
+      --percent-hydration=PERCENT-HYDRATION
+                                   Hydration percentage.
+      --visceral-fat-mass=VISCERAL-FAT-MASS
+                                   Visceral fat mass in kg.
+      --bone-mass=BONE-MASS        Bone mass in kg.
+      --muscle-mass=MUSCLE-MASS    Muscle mass in kg.
+      --basal-met=BASAL-MET        Basal metabolic rate (kcal/day).
+      --active-met=ACTIVE-MET      Active metabolic rate (kcal/day).
+      --physique-rating=PHYSIQUE-RATING
+                                   Physique rating.
+      --metabolic-age=METABOLIC-AGE
+                                   Metabolic age.
+      --visceral-fat-rating=VISCERAL-FAT-RATING
+                                   Visceral fat rating.
+      --bmi=BMI                    Body mass index.
+      --timestamp=DATE-TIME        Time of the measurement in local time:
+                                   YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or
+                                   YYYY-MM-DD, with T or a space. Defaults to
+                                   now. Must not be in the future.
+
+gccli: error: body add-composition: --timestamp 2099-01-01T06:00:00 is in the future: Garmin does not store a future body composition
+-- table exit --
+2
+-- table requests --
+-- plain stdout --
+-- plain stderr --
+Usage: gccli body add-composition <weight> [flags]
+
+Add body composition data (weight, body fat, muscle mass, etc.) via FIT upload.
+
+Arguments:
+  <weight>    Weight in kg.
+
+Flags:
+  -h, --help                       Show context-sensitive help.
+  -j, --json                       Output as JSON ($GCCLI_JSON).
+      --plain                      Output as plain text (TSV) ($GCCLI_PLAIN).
+      --header                     Print the column names as the first line of
+                                   --plain output ($GCCLI_HEADER).
+      --color="auto"               Color mode: auto, always, never
+                                   ($GCCLI_COLOR).
+      --account=STRING             Garmin account email ($GCCLI_ACCOUNT).
+      --units="auto"               Unit system for distances, speeds, paces,
+                                   elevations and weights in table and plain
+                                   output: auto (Garmin profile), metric,
+                                   statute_us, statute_uk ($GCCLI_UNITS).
+      --version                    Print version information.
+
+      --body-fat=BODY-FAT          Body fat percentage.
+      --percent-hydration=PERCENT-HYDRATION
+                                   Hydration percentage.
+      --visceral-fat-mass=VISCERAL-FAT-MASS
+                                   Visceral fat mass in kg.
+      --bone-mass=BONE-MASS        Bone mass in kg.
+      --muscle-mass=MUSCLE-MASS    Muscle mass in kg.
+      --basal-met=BASAL-MET        Basal metabolic rate (kcal/day).
+      --active-met=ACTIVE-MET      Active metabolic rate (kcal/day).
+      --physique-rating=PHYSIQUE-RATING
+                                   Physique rating.
+      --metabolic-age=METABOLIC-AGE
+                                   Metabolic age.
+      --visceral-fat-rating=VISCERAL-FAT-RATING
+                                   Visceral fat rating.
+      --bmi=BMI                    Body mass index.
+      --timestamp=DATE-TIME        Time of the measurement in local time:
+                                   YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or
+                                   YYYY-MM-DD, with T or a space. Defaults to
+                                   now. Must not be in the future.
+
+gccli: error: body add-composition: --timestamp 2099-01-01T06:00:00 is in the future: Garmin does not store a future body composition
+-- plain exit --
+2
+-- plain requests --
+-- plain-header stdout --
+-- plain-header stderr --
+Usage: gccli body add-composition <weight> [flags]
+
+Add body composition data (weight, body fat, muscle mass, etc.) via FIT upload.
+
+Arguments:
+  <weight>    Weight in kg.
+
+Flags:
+  -h, --help                       Show context-sensitive help.
+  -j, --json                       Output as JSON ($GCCLI_JSON).
+      --plain                      Output as plain text (TSV) ($GCCLI_PLAIN).
+      --header                     Print the column names as the first line of
+                                   --plain output ($GCCLI_HEADER).
+      --color="auto"               Color mode: auto, always, never
+                                   ($GCCLI_COLOR).
+      --account=STRING             Garmin account email ($GCCLI_ACCOUNT).
+      --units="auto"               Unit system for distances, speeds, paces,
+                                   elevations and weights in table and plain
+                                   output: auto (Garmin profile), metric,
+                                   statute_us, statute_uk ($GCCLI_UNITS).
+      --version                    Print version information.
+
+      --body-fat=BODY-FAT          Body fat percentage.
+      --percent-hydration=PERCENT-HYDRATION
+                                   Hydration percentage.
+      --visceral-fat-mass=VISCERAL-FAT-MASS
+                                   Visceral fat mass in kg.
+      --bone-mass=BONE-MASS        Bone mass in kg.
+      --muscle-mass=MUSCLE-MASS    Muscle mass in kg.
+      --basal-met=BASAL-MET        Basal metabolic rate (kcal/day).
+      --active-met=ACTIVE-MET      Active metabolic rate (kcal/day).
+      --physique-rating=PHYSIQUE-RATING
+                                   Physique rating.
+      --metabolic-age=METABOLIC-AGE
+                                   Metabolic age.
+      --visceral-fat-rating=VISCERAL-FAT-RATING
+                                   Visceral fat rating.
+      --bmi=BMI                    Body mass index.
+      --timestamp=DATE-TIME        Time of the measurement in local time:
+                                   YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or
+                                   YYYY-MM-DD, with T or a space. Defaults to
+                                   now. Must not be in the future.
+
+gccli: error: body add-composition: --timestamp 2099-01-01T06:00:00 is in the future: Garmin does not store a future body composition
+-- plain-header exit --
+2
+-- plain-header requests --
+-- json stdout --
+-- json stderr --
+Usage: gccli body add-composition <weight> [flags]
+
+Add body composition data (weight, body fat, muscle mass, etc.) via FIT upload.
+
+Arguments:
+  <weight>    Weight in kg.
+
+Flags:
+  -h, --help                       Show context-sensitive help.
+  -j, --json                       Output as JSON ($GCCLI_JSON).
+      --plain                      Output as plain text (TSV) ($GCCLI_PLAIN).
+      --header                     Print the column names as the first line of
+                                   --plain output ($GCCLI_HEADER).
+      --color="auto"               Color mode: auto, always, never
+                                   ($GCCLI_COLOR).
+      --account=STRING             Garmin account email ($GCCLI_ACCOUNT).
+      --units="auto"               Unit system for distances, speeds, paces,
+                                   elevations and weights in table and plain
+                                   output: auto (Garmin profile), metric,
+                                   statute_us, statute_uk ($GCCLI_UNITS).
+      --version                    Print version information.
+
+      --body-fat=BODY-FAT          Body fat percentage.
+      --percent-hydration=PERCENT-HYDRATION
+                                   Hydration percentage.
+      --visceral-fat-mass=VISCERAL-FAT-MASS
+                                   Visceral fat mass in kg.
+      --bone-mass=BONE-MASS        Bone mass in kg.
+      --muscle-mass=MUSCLE-MASS    Muscle mass in kg.
+      --basal-met=BASAL-MET        Basal metabolic rate (kcal/day).
+      --active-met=ACTIVE-MET      Active metabolic rate (kcal/day).
+      --physique-rating=PHYSIQUE-RATING
+                                   Physique rating.
+      --metabolic-age=METABOLIC-AGE
+                                   Metabolic age.
+      --visceral-fat-rating=VISCERAL-FAT-RATING
+                                   Visceral fat rating.
+      --bmi=BMI                    Body mass index.
+      --timestamp=DATE-TIME        Time of the measurement in local time:
+                                   YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or
+                                   YYYY-MM-DD, with T or a space. Defaults to
+                                   now. Must not be in the future.
+
+gccli: error: body add-composition: --timestamp 2099-01-01T06:00:00 is in the future: Garmin does not store a future body composition
+-- json exit --
+2
+-- json requests --

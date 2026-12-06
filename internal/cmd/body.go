@@ -197,7 +197,16 @@ type BodyAddCompositionCmd struct {
 	MetabolicAge      *float64 `help:"Metabolic age." name:"metabolic-age"`
 	VisceralFatRating *float64 `help:"Visceral fat rating." name:"visceral-fat-rating"`
 	BMI               *float64 `help:"Body mass index." name:"bmi"`
-	Timestamp         DateTime `help:"Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now."`
+	Timestamp         DateTime `help:"Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now. Must not be in the future."`
+}
+
+// Validate rejects a future time. Garmin accepts the upload of a future
+// weigh-in but never stores it, so the command would report a success.
+func (c *BodyAddCompositionCmd) Validate() error {
+	if c.Timestamp.After(nowFn()) {
+		return fmt.Errorf("--timestamp %s is in the future: Garmin does not store a future body composition", c.Timestamp.Format("2006-01-02T15:04:05"))
+	}
+	return nil
 }
 
 func (c *BodyAddCompositionCmd) Run(g *Globals) error {
