@@ -160,8 +160,9 @@ func weeklyWeightStart(end Date) (string, error) {
 
 // BodyAddWeightCmd adds a weigh-in entry.
 type BodyAddWeightCmd struct {
-	Value float64 `arg:"" help:"Weight value."`
-	Unit  string  `help:"Unit: kg or lbs." default:"kg" enum:"kg,lbs" name:"unit"`
+	Value     float64  `arg:"" help:"Weight value."`
+	Unit      string   `help:"Unit: kg or lbs." default:"kg" enum:"kg,lbs" name:"unit"`
+	Timestamp DateTime `help:"Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now."`
 }
 
 func (c *BodyAddWeightCmd) Run(g *Globals) error {
@@ -170,9 +171,9 @@ func (c *BodyAddWeightCmd) Run(g *Globals) error {
 		return err
 	}
 
-	now := nowFn()
-	localTS := now.Format(garminTimestamp)
-	gmtTS := now.UTC().Format(garminTimestamp)
+	at := c.Timestamp.orNow()
+	localTS := at.Format(garminTimestamp)
+	gmtTS := at.UTC().Format(garminTimestamp)
 
 	data, err := client.AddWeight(g.Context, c.Value, c.Unit, localTS, gmtTS)
 	if err != nil {
@@ -196,6 +197,7 @@ type BodyAddCompositionCmd struct {
 	MetabolicAge      *float64 `help:"Metabolic age." name:"metabolic-age"`
 	VisceralFatRating *float64 `help:"Visceral fat rating." name:"visceral-fat-rating"`
 	BMI               *float64 `help:"Body mass index." name:"bmi"`
+	Timestamp         DateTime `help:"Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now."`
 }
 
 func (c *BodyAddCompositionCmd) Run(g *Globals) error {
@@ -204,9 +206,9 @@ func (c *BodyAddCompositionCmd) Run(g *Globals) error {
 		return err
 	}
 
-	now := nowFn()
+	at := c.Timestamp.orNow()
 	fitData := fit.EncodeWeightScale(fit.WeightScaleData{
-		Timestamp:         now,
+		Timestamp:         at,
 		Weight:            c.Weight,
 		PercentFat:        c.BodyFat,
 		PercentHydration:  c.PercentHydration,
@@ -231,10 +233,11 @@ func (c *BodyAddCompositionCmd) Run(g *Globals) error {
 
 // BodyAddBPCmd adds a blood pressure measurement.
 type BodyAddBPCmd struct {
-	Systolic  int    `help:"Systolic pressure (mmHg)." required:"" name:"systolic"`
-	Diastolic int    `help:"Diastolic pressure (mmHg)." required:"" name:"diastolic"`
-	Pulse     int    `help:"Pulse rate (bpm)." required:"" name:"pulse"`
-	Notes     string `help:"Optional notes." name:"notes"`
+	Systolic  int      `help:"Systolic pressure (mmHg)." required:"" name:"systolic"`
+	Diastolic int      `help:"Diastolic pressure (mmHg)." required:"" name:"diastolic"`
+	Pulse     int      `help:"Pulse rate (bpm)." required:"" name:"pulse"`
+	Notes     string   `help:"Optional notes." name:"notes"`
+	Timestamp DateTime `help:"Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now."`
 }
 
 func (c *BodyAddBPCmd) Run(g *Globals) error {
@@ -243,9 +246,9 @@ func (c *BodyAddBPCmd) Run(g *Globals) error {
 		return err
 	}
 
-	now := nowFn()
-	localTS := now.Format(garminTimestamp)
-	gmtTS := now.UTC().Format(garminTimestamp)
+	at := c.Timestamp.orNow()
+	localTS := at.Format(garminTimestamp)
+	gmtTS := at.UTC().Format(garminTimestamp)
 
 	data, err := client.AddBloodPressure(g.Context, c.Systolic, c.Diastolic, c.Pulse, localTS, gmtTS, c.Notes)
 	if err != nil {

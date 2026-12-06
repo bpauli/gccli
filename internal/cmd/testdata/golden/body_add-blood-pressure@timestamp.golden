@@ -1,0 +1,80 @@
+--timestamp dates the reading in the past, so the request holds that time, not the clock.
+-- args --
+body
+add-blood-pressure
+--systolic
+120
+--diastolic
+80
+--pulse
+60
+--timestamp
+2026-12-05 21:15:30
+-- route POST /bloodpressure-service/bloodpressure --
+{"ok":true}
+-- table stdout --
+-- table stderr --
+Added blood pressure: 120/80 mmHg, pulse 60 bpm
+-- table exit --
+0
+-- table requests --
+POST /bloodpressure-service/bloodpressure
+  {
+    "diastolic": 80,
+    "measurementTimestampGMT": "2026-12-05T21:15:30.000",
+    "measurementTimestampLocal": "2026-12-05T21:15:30.000",
+    "notes": "",
+    "pulse": 60,
+    "sourceType": "MANUAL",
+    "systolic": 120
+  }
+-- plain stdout --
+-- plain stderr --
+Added blood pressure: 120/80 mmHg, pulse 60 bpm
+-- plain exit --
+0
+-- plain requests --
+POST /bloodpressure-service/bloodpressure
+  {
+    "diastolic": 80,
+    "measurementTimestampGMT": "2026-12-05T21:15:30.000",
+    "measurementTimestampLocal": "2026-12-05T21:15:30.000",
+    "notes": "",
+    "pulse": 60,
+    "sourceType": "MANUAL",
+    "systolic": 120
+  }
+-- plain-header stdout --
+-- plain-header stderr --
+Added blood pressure: 120/80 mmHg, pulse 60 bpm
+-- plain-header exit --
+0
+-- plain-header requests --
+POST /bloodpressure-service/bloodpressure
+  {
+    "diastolic": 80,
+    "measurementTimestampGMT": "2026-12-05T21:15:30.000",
+    "measurementTimestampLocal": "2026-12-05T21:15:30.000",
+    "notes": "",
+    "pulse": 60,
+    "sourceType": "MANUAL",
+    "systolic": 120
+  }
+-- json stdout --
+{
+  "ok": true
+}
+-- json stderr --
+-- json exit --
+0
+-- json requests --
+POST /bloodpressure-service/bloodpressure
+  {
+    "diastolic": 80,
+    "measurementTimestampGMT": "2026-12-05T21:15:30.000",
+    "measurementTimestampLocal": "2026-12-05T21:15:30.000",
+    "notes": "",
+    "pulse": 60,
+    "sourceType": "MANUAL",
+    "systolic": 120
+  }

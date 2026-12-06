@@ -1,0 +1,67 @@
+--timestamp dates the weigh-in in the past, so the request holds that time, not the clock.
+-- args --
+body
+add-weight
+80.5
+--timestamp
+2026-12-05T08:03
+-- route POST /weight-service/user-weight --
+{"ok":true}
+-- table stdout --
+-- table stderr --
+Added weight: 80.5 kg
+-- table exit --
+0
+-- table requests --
+POST /weight-service/user-weight
+  {
+    "dateTimestamp": "2026-12-05T08:03:00.000",
+    "gmtTimestamp": "2026-12-05T08:03:00.000",
+    "sourceType": "MANUAL",
+    "unitKey": "kg",
+    "value": 80.5
+  }
+-- plain stdout --
+-- plain stderr --
+Added weight: 80.5 kg
+-- plain exit --
+0
+-- plain requests --
+POST /weight-service/user-weight
+  {
+    "dateTimestamp": "2026-12-05T08:03:00.000",
+    "gmtTimestamp": "2026-12-05T08:03:00.000",
+    "sourceType": "MANUAL",
+    "unitKey": "kg",
+    "value": 80.5
+  }
+-- plain-header stdout --
+-- plain-header stderr --
+Added weight: 80.5 kg
+-- plain-header exit --
+0
+-- plain-header requests --
+POST /weight-service/user-weight
+  {
+    "dateTimestamp": "2026-12-05T08:03:00.000",
+    "gmtTimestamp": "2026-12-05T08:03:00.000",
+    "sourceType": "MANUAL",
+    "unitKey": "kg",
+    "value": 80.5
+  }
+-- json stdout --
+{
+  "ok": true
+}
+-- json stderr --
+-- json exit --
+0
+-- json requests --
+POST /weight-service/user-weight
+  {
+    "dateTimestamp": "2026-12-05T08:03:00.000",
+    "gmtTimestamp": "2026-12-05T08:03:00.000",
+    "sourceType": "MANUAL",
+    "unitKey": "kg",
+    "value": 80.5
+  }

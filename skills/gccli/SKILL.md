@@ -411,6 +411,7 @@ Date shortcuts
 - `gccli body add-weight <value> [flags]`: Add a weigh-in entry.
   - `<value>`: Weight value.
   - `--unit="kg"`: Unit: kg or lbs.
+  - `--timestamp=DATE-TIME`: Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now.
 - `gccli body add-composition <weight> [flags]`: Add body composition data (weight, body fat, muscle mass, etc.) via FIT upload.
   - `<weight>`: Weight in kg.
   - `--body-fat=BODY-FAT`: Body fat percentage.
@@ -424,6 +425,7 @@ Date shortcuts
   - `--metabolic-age=METABOLIC-AGE`: Metabolic age.
   - `--visceral-fat-rating=VISCERAL-FAT-RATING`: Visceral fat rating.
   - `--bmi=BMI`: Body mass index.
+  - `--timestamp=DATE-TIME`: Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now.
 - `gccli body delete-weight --date=DATE <pk> [flags]`: Delete a weigh-in entry.
   - `<pk>`: Weigh-in version (primary key).
   - `--date=DATE`: Date of the weigh-in (YYYY-MM-DD, today, yesterday, 3d, +30d).
@@ -440,6 +442,7 @@ Date shortcuts
   - `--diastolic=INT`: Diastolic pressure (mmHg).
   - `--pulse=INT`: Pulse rate (bpm).
   - `--notes=STRING`: Optional notes.
+  - `--timestamp=DATE-TIME`: Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now.
 - `gccli body delete-blood-pressure --date=DATE <version> [flags]`: Delete a blood pressure entry.
   - `<version>`: Blood pressure entry version.
   - `--date=DATE`: Date of the measurement (YYYY-MM-DD, today, yesterday, 3d, +30d).
