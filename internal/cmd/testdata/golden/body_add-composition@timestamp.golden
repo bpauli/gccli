@@ -4,7 +4,7 @@ body
 add-composition
 80
 --timestamp
-2026-12-05T08:03
+2026-10-14T08:03
 -- route POST /upload-service/upload --
 {"detailedImportResult":{"uploadId":4712}}
 -- table stdout --
@@ -14,7 +14,7 @@ Added body composition: 80.0 kg
 0
 -- table requests --
 POST /upload-service/upload
-  part "file" file "body_composition.fit" 212 bytes sha256 e9e1bf581aa54408
+  part "file" file "body_composition.fit" 212 bytes sha256 a94ecb8ed9475fb5
 -- plain stdout --
 -- plain stderr --
 Added body composition: 80.0 kg
@@ -22,7 +22,7 @@ Added body composition: 80.0 kg
 0
 -- plain requests --
 POST /upload-service/upload
-  part "file" file "body_composition.fit" 212 bytes sha256 e9e1bf581aa54408
+  part "file" file "body_composition.fit" 212 bytes sha256 a94ecb8ed9475fb5
 -- plain-header stdout --
 -- plain-header stderr --
 Added body composition: 80.0 kg
@@ -30,7 +30,7 @@ Added body composition: 80.0 kg
 0
 -- plain-header requests --
 POST /upload-service/upload
-  part "file" file "body_composition.fit" 212 bytes sha256 e9e1bf581aa54408
+  part "file" file "body_composition.fit" 212 bytes sha256 a94ecb8ed9475fb5
 -- json stdout --
 {
   "detailedImportResult": {
@@ -42,4 +42,4 @@ POST /upload-service/upload
 0
 -- json requests --
 POST /upload-service/upload
-  part "file" file "body_composition.fit" 212 bytes sha256 e9e1bf581aa54408
+  part "file" file "body_composition.fit" 212 bytes sha256 a94ecb8ed9475fb5

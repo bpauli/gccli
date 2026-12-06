@@ -1406,7 +1406,7 @@ Completions cover all commands, subcommands, flags, and enum flag values (e.g. `
   - `--metabolic-age=METABOLIC-AGE`: Metabolic age.
   - `--visceral-fat-rating=VISCERAL-FAT-RATING`: Visceral fat rating.
   - `--bmi=BMI`: Body mass index.
-  - `--timestamp=DATE-TIME`: Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now.
+  - `--timestamp=DATE-TIME`: Time of the measurement in local time: YYYY-MM-DDTHH:MM:SS, YYYY-MM-DDTHH:MM or YYYY-MM-DD, with T or a space. Defaults to now. Must not be in the future.
 - `gccli body delete-weight --date=DATE <pk> [flags]`: Delete a weigh-in entry.
   - `<pk>`: Weigh-in version (primary key).
   - `--date=DATE`: Date of the weigh-in (YYYY-MM-DD, today, yesterday, 3d, +30d).
