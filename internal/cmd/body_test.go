@@ -316,6 +316,29 @@ func TestBodyAddComposition_ServerError(t *testing.T) {
 	}
 }
 
+// TestBodyAddCompositionFutureBoundary pins where add-composition starts to
+// refuse a time. Garmin answers the upload of a future weigh-in with success
+// but stores nothing, so the clock time itself still uploads and one second
+// later is a usage error that sends nothing.
+func TestBodyAddCompositionFutureBoundary(t *testing.T) {
+	tests := []struct {
+		at       string
+		wantCode int
+		wantSent int
+	}{
+		{flagTestNow.Format("2006-01-02T15:04:05"), 0, 1},
+		{flagTestNow.Add(time.Second).Format("2006-01-02T15:04:05"), 2, 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.at, func(t *testing.T) {
+			code, reqs := executeRecorded(t, "body", "add-composition", "80", "--timestamp", tt.at)
+			if code != tt.wantCode || len(reqs) != tt.wantSent {
+				t.Errorf("--timestamp %s: exit %d with %d requests, want exit %d with %d", tt.at, code, len(reqs), tt.wantCode, tt.wantSent)
+			}
+		})
+	}
+}
+
 func TestBodyAddBP_Success(t *testing.T) {
 	server := bodyTestServer(t)
 	defer server.Close()
