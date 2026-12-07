@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-07
+
+### Added
+
+- `body add-weight`, `body add-composition` and `body add-blood-pressure` take `--timestamp` to log a measurement at a time other than now. It takes a local time as `YYYY-MM-DDTHH:MM:SS`, `YYYY-MM-DDTHH:MM` or `YYYY-MM-DD`, with `T` or a space. A bare date means midnight. Without the flag, the commands use the current time as before. (#344, #345)
+- `body add-composition --timestamp` with a future time is a usage error (exit 2) before any request. Garmin accepts such an upload and stores nothing. A future time in `body add-weight` gets Garmin's `400 Bad Request`. (#346, #347)
+
+### Changed
+
+- Bump dependencies in the minor-and-patch group: `golang.org/x/net` (0.62.0 -> 0.63.0) and `golang.org/x/term` (0.47.0 -> 0.48.0). (#343)
+
 ## [3.3.1] - 2026-11-11
 
 ### Fixed
@@ -713,7 +724,8 @@ Initial release of gccli — a fast, script-friendly CLI for Garmin Connect.
 - **CI pipeline** — GitHub Actions for fmt-check, lint, and test
 - **Cross-platform builds** — macOS (amd64/arm64) and Linux (amd64/arm64) via goreleaser
 
-[Unreleased]: https://github.com/bpauli/gccli/compare/v3.3.1...HEAD
+[Unreleased]: https://github.com/bpauli/gccli/compare/v3.4.0...HEAD
+[3.4.0]: https://github.com/bpauli/gccli/releases/tag/v3.4.0
 [3.3.1]: https://github.com/bpauli/gccli/releases/tag/v3.3.1
 [3.3.0]: https://github.com/bpauli/gccli/releases/tag/v3.3.0
 [3.2.0]: https://github.com/bpauli/gccli/releases/tag/v3.2.0
